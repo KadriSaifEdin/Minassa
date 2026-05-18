@@ -1,0 +1,138 @@
+<!-- background rings -->
+<div class="bg-ring bg-ring-1"></div>
+<div class="bg-ring bg-ring-2"></div>
+<div class="bg-ring bg-ring-3"></div>
+
+<!-- toast -->
+<div class="toast" [class.show]="toastVisible">{{ toastMsg }}</div>
+
+<!-- banner -->
+<div class="auth-banner">
+    <div class="banner-dots">
+        <div class="banner-dot"></div>
+        <div class="banner-dot"></div>
+        <div class="banner-dot"></div>
+    </div>
+    <div class="b-logo">
+        <div class="b-mark">M</div>
+        <span class="b-name">Minassa</span>
+    </div>
+    <span class="banner-label">PLATEFORME E-LEARNING</span>
+</div>
+
+<!-- content -->
+<div class="content">
+
+    <!-- avatar -->
+    <div class="avatar-wrap">
+        <div class="avatar">
+            {{ teacher.initials }}
+            <div class="avatar-role">ENSEIGNANT</div>
+        </div>
+    </div>
+
+    <div class="welcome-label">BIENVENUE SUR MINASSA</div>
+    <h1 class="teacher-name">Bonjour Teacher <em>{{ teacher.name.split(' ')[0] }}</em> 👋</h1>
+    <p class="teacher-email">{{ teacher.email }}</p>
+
+    <!-- stats -->
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-icon">📖</div>
+            <div class="stat-val" [class.bump]="bumping['courses']">{{ stats.courses }}</div>
+            <div class="stat-lbl">Cours publiés</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">🎬</div>
+            <div class="stat-val" [class.bump]="bumping['videos']">{{ stats.videos }}</div>
+            <div class="stat-lbl">Vidéos uploadées</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">📡</div>
+            <div class="stat-val" [class.bump]="bumping['lives']">{{ stats.lives }}</div>
+            <div class="stat-lbl">Lives démarrés</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">👥</div>
+            <div class="stat-val" [class.bump]="bumping['students']">{{ stats.students }}</div>
+            <div class="stat-lbl">Étudiants</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">📊</div>
+            <div class="stat-val" [class.bump]="bumping['engage']">{{ stats.engage }}<span class="pct">%</span></div>
+            <div class="stat-lbl">Engagement</div>
+        </div>
+    </div>
+
+    <!-- action cards -->
+    <div class="actions">
+
+        <div class="action-card" [class.done]="done['upload']">
+            <div class="ac-check">
+                <svg viewBox="0 0 10 10" fill="none">
+                    <path d="M2 5l2.5 2.5L8 2.5" stroke="#F0E295" stroke-width="1.4" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+            <div class="ac-top">
+                <div class="ac-icon">📤</div>
+                <span class="ac-badge">UPLOAD</span>
+            </div>
+            <div class="ac-title">Publier un cours & vidéo</div>
+            <div class="ac-desc">Uploadez vos cours et vidéos pédagogiques pour vos étudiants.</div>
+            <button class="ac-btn primary" (click)="uploadCourse()">Publier →</button>
+        </div>
+
+        <div class="action-card" [class.done]="done['live']">
+            <div class="ac-check">
+                <svg viewBox="0 0 10 10" fill="none">
+                    <path d="M2 5l2.5 2.5L8 2.5" stroke="#F0E295" stroke-width="1.4" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+            <div class="ac-top">
+                <div class="ac-icon">📡</div>
+                <span class="ac-badge live">EN DIRECT</span>
+            </div>
+            <div class="ac-title">Démarrer un live</div>
+            <div class="ac-desc">Lancez une session live interactive avec vos étudiants en temps réel.</div>
+            <button class="ac-btn primary" (click)="startLive()">Démarrer →</button>
+        </div>
+
+        <div class="action-card" [class.done]="done['students']">
+            <div class="ac-check">
+                <svg viewBox="0 0 10 10" fill="none">
+                    <path d="M2 5l2.5 2.5L8 2.5" stroke="#F0E295" stroke-width="1.4" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+            <div class="ac-top">
+                <div class="ac-icon">👥</div>
+                <span class="ac-badge manage">GESTION</span>
+            </div>
+            <div class="ac-title">Gérer mes étudiants</div>
+            <div class="ac-desc">Consultez et gérez la liste de vos étudiants inscrits.</div>
+            <button class="ac-btn ghost" (click)="manageStudents()">Gérer →</button>
+        </div>
+
+        <div class="action-card" [class.done]="done['engage']">
+            <div class="ac-check">
+                <svg viewBox="0 0 10 10" fill="none">
+                    <path d="M2 5l2.5 2.5L8 2.5" stroke="#F0E295" stroke-width="1.4" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+            <div class="ac-top">
+                <div class="ac-icon">📊</div>
+                <span class="ac-badge track">STATS</span>
+            </div>
+            <div class="ac-title">Suivre l'engagement</div>
+            <div class="ac-desc">Analysez l'engagement et la progression de vos étudiants.</div>
+            <button class="ac-btn ghost" (click)="trackEngage()">Analyser →</button>
+        </div>
+
+    </div>
+
+    <p class="note">MINASSA · PLATEFORME E-LEARNING · TUNISIE</p>
+
+</div>

@@ -1,0 +1,207 @@
+<!-- background rings -->
+<div class="bg-ring bg-ring-1"></div>
+<div class="bg-ring bg-ring-2"></div>
+<div class="bg-ring bg-ring-3"></div>
+
+<!-- toast -->
+<div class="toast" [class.show]="toastVisible">{{ toastMsg }}</div>
+
+<!-- banner -->
+<div class="auth-banner">
+  <div class="banner-dots">
+    <div class="banner-dot"></div>
+    <div class="banner-dot"></div>
+    <div class="banner-dot"></div>
+  </div>
+  <div class="b-logo">
+    <div class="b-mark">M</div>
+    <span class="b-name">Minassa</span>
+  </div>
+  <span class="banner-label">SESSION LIVE</span>
+</div>
+
+<!-- page -->
+<div class="live-page">
+
+  <!-- ── PRE-LIVE STATE ── -->
+  <div class="pre-live" *ngIf="!isLive">
+
+    <div class="pre-icon">📡</div>
+    <div class="welcome-label">ESPACE ENSEIGNANT</div>
+    <h1 class="pre-title">Démarrer une<br><em>session live</em></h1>
+    <p class="pre-sub">
+      Votre caméra et microphone seront activés.<br>
+      Vos étudiants pourront vous rejoindre en temps réel.
+    </p>
+
+    <!-- session info form -->
+    <div class="session-form">
+      <div class="sf-field">
+        <label class="sf-label">Titre de la session</label>
+        <input
+          class="sf-input"
+          type="text"
+          placeholder="Ex: Introduction à JavaScript"
+          [(ngModel)]="sessionTitle"
+        />
+      </div>
+      <div class="sf-field">
+        <label class="sf-label">Matière</label>
+        <input
+          class="sf-input"
+          type="text"
+          placeholder="Ex: Développement Web"
+          [(ngModel)]="sessionSubject"
+        />
+      </div>
+    </div>
+
+    <!-- camera preview -->
+    <div class="cam-preview-wrap" [class.active]="cameraReady">
+      <video #previewVideo class="cam-preview" autoplay muted playsinline></video>
+      <div class="cam-preview-placeholder" *ngIf="!cameraReady">
+        <div class="cam-placeholder-icon">📷</div>
+        <span>Aperçu caméra</span>
+      </div>
+      <div class="cam-live-badge" *ngIf="cameraReady">
+        <div class="cam-live-dot"></div>
+        PRÊT
+      </div>
+    </div>
+
+    <!-- test camera button -->
+    <button class="btn-test-cam" (click)="testCamera()" *ngIf="!cameraReady">
+      <span class="btn-icon">🎥</span> Tester la caméra
+    </button>
+    <button class="btn-test-cam ready" (click)="stopCamera()" *ngIf="cameraReady">
+      <span class="btn-icon">✅</span> Caméra prête — Stopper l'aperçu
+    </button>
+
+    <!-- start live button -->
+    <button
+      class="btn-start-live"
+      [class.disabled]="!sessionTitle.trim()"
+      (click)="startLive()"
+    >
+      <span class="pulse-ring"></span>
+      <span class="btn-live-inner">
+        <span class="live-icon">●</span>
+        Démarrer le live
+      </span>
+    </button>
+
+    <p class="pre-note">
+      En cliquant, vous autorisez l'accès à votre caméra et microphone.
+    </p>
+
+  </div>
+
+  <!-- ── LIVE STATE ── -->
+  <div class="live-room" *ngIf="isLive">
+
+    <!-- live header -->
+    <div class="live-header">
+      <div class="live-status-badge">
+        <div class="live-status-dot"></div>
+        EN DIRECT
+      </div>
+      <div class="live-session-info">
+        <div class="live-session-title">{{ sessionTitle || 'Session live' }}</div>
+        <div class="live-session-subject">{{ sessionSubject }}</div>
+      </div>
+      <div class="live-timer">{{ formatTime(elapsed) }}</div>
+    </div>
+
+    <!-- main video -->
+    <div class="live-video-wrap">
+      <video #liveVideo class="live-video" autoplay muted playsinline></video>
+
+      <!-- overlay controls -->
+      <div class="video-overlay" [class.hidden]="controlsHidden" (mousemove)="showControls()">
+
+        <!-- viewers badge -->
+        <div class="viewers-badge">
+          <span class="viewers-dot"></span>
+          {{ viewerCount }} spectateur{{ viewerCount > 1 ? 's' : '' }}
+        </div>
+
+        <!-- bottom controls -->
+        <div class="live-controls">
+
+          <button class="ctrl-btn" [class.active]="micOn" (click)="toggleMic()" [title]="micOn ? 'Couper le micro' : 'Activer le micro'">
+            <span>{{ micOn ? '🎤' : '🔇' }}</span>
+          </button>
+
+          <button class="ctrl-btn" [class.active]="camOn" (click)="toggleCam()" [title]="camOn ? 'Éteindre caméra' : 'Allumer caméra'">
+            <span>{{ camOn ? '📹' : '📷' }}</span>
+          </button>
+
+          <button class="ctrl-btn" (click)="toggleFullscreen()" title="Plein écran">
+            <span>⛶</span>
+          </button>
+
+          <!-- end live -->
+          <button class="ctrl-btn end-live" (click)="endLive()">
+            <span>■</span> Terminer
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- live stats bar -->
+    <div class="live-stats-bar">
+      <div class="live-stat">
+        <span class="ls-icon">👥</span>
+        <span class="ls-val">{{ viewerCount }}</span>
+        <span class="ls-lbl">Spectateurs</span>
+      </div>
+      <div class="live-stat-div"></div>
+      <div class="live-stat">
+        <span class="ls-icon">⏱</span>
+        <span class="ls-val">{{ formatTime(elapsed) }}</span>
+        <span class="ls-lbl">Durée</span>
+      </div>
+      <div class="live-stat-div"></div>
+      <div class="live-stat">
+        <span class="ls-icon">🎤</span>
+        <span class="ls-val">{{ micOn ? 'ON' : 'OFF' }}</span>
+        <span class="ls-lbl">Micro</span>
+      </div>
+      <div class="live-stat-div"></div>
+      <div class="live-stat">
+        <span class="ls-icon">📹</span>
+        <span class="ls-val">{{ camOn ? 'ON' : 'OFF' }}</span>
+        <span class="ls-lbl">Caméra</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── END STATE ── -->
+  <div class="end-screen" *ngIf="isEnded">
+    <div class="end-icon">🎉</div>
+    <h2 class="end-title">Session terminée !</h2>
+    <p class="end-sub">Votre live a duré <strong>{{ formatTime(elapsed) }}</strong>.</p>
+    <div class="end-recap">
+      <div class="end-stat">
+        <div class="end-stat-val">{{ peakViewers }}</div>
+        <div class="end-stat-lbl">Spectateurs max</div>
+      </div>
+      <div class="end-stat">
+        <div class="end-stat-val">{{ formatTime(elapsed) }}</div>
+        <div class="end-stat-lbl">Durée totale</div>
+      </div>
+    </div>
+    <button class="btn-start-live" style="margin-top:1.5rem" (click)="resetLive()">
+      <span class="btn-live-inner">
+        <span class="live-icon">+</span>
+        Nouveau live
+      </span>
+    </button>
+    <button class="btn-back-dash" routerLink="/teacher" style="margin-top:0.75rem">
+      &#8592; Retour au tableau de bord
+    </button>
+  </div>
+
+</div>

@@ -1,0 +1,131 @@
+<!-- caramel banner -->
+<div class="auth-banner">
+    <div class="banner-dots">
+        <div class="banner-dot"></div>
+        <div class="banner-dot"></div>
+        <div class="banner-dot"></div>
+    </div>
+    <span class="banner-label">MINASSA · PLATEFORME E-LEARNING</span>
+    <div class="banner-nav">
+        <a routerLink="/" class="banner-link">Accueil</a>
+        <a routerLink="/signin" class="banner-link active">Inscription</a>
+    </div>
+</div>
+
+<!-- page -->
+<div class="auth-page">
+
+    <!-- image panel -->
+    <div class="img-panel">
+        <img src="education.jpg" alt="E-learning Minassa" class="img-bg" />
+        <div class="img-overlay"></div>
+        <div class="img-brand">
+            <div class="img-logo">
+                <div class="img-logo-mark">M</div>
+                <span class="img-logo-text">Minassa</span>
+            </div>
+            <div class="img-bottom">
+                <p class="img-quote">"La connaissance est le seul trésor qui s'accroît quand on le partage."</p>
+                <span class="img-author">— Francis Bacon</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- form panel -->
+    <div class="form-panel">
+        <div class="form-inner">
+
+            <div class="form-page-label">Inscription</div>
+            <h1 class="form-title">Commencez<br>votre parcours.</h1>
+            <p class="form-sub">Créez votre compte et accédez à tous vos cours.</p>
+
+            <form class="auth-form" (ngSubmit)="onSignup()">
+
+                <!-- Role -->
+                <div class="field">
+                    <label>Je m'inscris en tant que</label>
+                    <div style="display:flex;gap:1rem;margin-top:4px">
+                        <label style="display:flex;align-items:center;gap:6px;font-size:0.85rem;cursor:pointer">
+                            <input type="radio" name="role" value="student" [(ngModel)]="role" style="accent-color:#7a1019" /> Étudiant
+                        </label>
+                        <label style="display:flex;align-items:center;gap:6px;font-size:0.85rem;cursor:pointer">
+                            <input type="radio" name="role" value="teacher" [(ngModel)]="role" style="accent-color:#7a1019" /> Enseignant
+                        </label>
+                    </div>
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="prenom">Prénom</label>
+                        <input id="prenom" type="text" placeholder="Youssef" autocomplete="given-name" [(ngModel)]="prenom" name="prenom" />
+                    </div>
+                    <div class="field">
+                        <label for="nom">Nom</label>
+                        <input id="nom" type="text" placeholder="Amrani" autocomplete="family-name" [(ngModel)]="nom" name="nom" />
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="field">
+                    <label for="email">Adresse e-mail</label>
+                    <input id="email" type="email" placeholder="vous@exemple.com" autocomplete="email" [(ngModel)]="email" name="email" />
+                </div>
+
+                <!-- Password -->
+                <div class="field">
+                    <label for="password">Mot de passe</label>
+                    <input id="password" type="password" placeholder="••••••••" autocomplete="new-password"
+                        [(ngModel)]="password" name="password" (input)="updateStrength()" />
+                    <div class="password-strength" [ngClass]="'strength-' + strengthScore">
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                        <span class="strength-label">{{ strengthLabel }}</span>
+                    </div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="field">
+                    <label for="confirm">Confirmer le mot de passe</label>
+                    <input id="confirm" type="password" placeholder="••••••••" autocomplete="new-password"
+                        [(ngModel)]="confirm" name="confirm" />
+                </div>
+
+                <!-- Terms -->
+                <div class="terms-row">
+                    <input type="checkbox" id="terms" [(ngModel)]="termsAccepted" name="terms" />
+                    <label for="terms">
+                        J'accepte les <a routerLink="/">conditions d'utilisation</a>
+                        et la <a routerLink="/">politique de confidentialité</a> de Minassa.
+                    </label>
+                </div>
+
+                <!-- Error message -->
+                <div *ngIf="errorMsg" class="auth-error">{{ errorMsg }}</div>
+
+                <button type="submit" class="submit-btn" [disabled]="loading">
+                    <span *ngIf="!loading">Créer mon compte
+                        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                            <path d="M2 6.5h9M6.5 2l4.5 4.5L6.5 11" stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <span *ngIf="loading">Création du compte…</span>
+                </button>
+
+            </form>
+
+            <div class="divider-row">
+                <div class="div-line"></div>
+                <span class="div-text">ou</span>
+                <div class="div-line"></div>
+            </div>
+
+            <p class="switch-text">Déjà un compte ? <a routerLink="/signin">Se connecter</a></p>
+
+            <p class="back-link"><a routerLink="/">&#8592; Retour à l'accueil</a></p>
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,321 @@
+/* ── Layout ── */
+:host {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    background: #FDFAF5;
+    position: relative;
+    padding: 2rem 1.2rem 1.8rem;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* ── Banner ── */
+.auth-banner {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 44px;
+    background: rgba(253, 250, 245, 0.93);
+    border-bottom: 1px solid rgba(180, 120, 40, 0.11);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.4rem;
+    z-index: 100;
+}
+
+.banner-dots { display: flex; gap: 6px; }
+.banner-dot  { width: 8px; height: 8px; border-radius: 50%; }
+.banner-dot:nth-child(1) { background: rgba(180,100,20,0.55); }
+.banner-dot:nth-child(2) { background: rgba(180,100,20,0.30); }
+.banner-dot:nth-child(3) { background: rgba(180,100,20,0.15); }
+
+.b-logo { display: flex; align-items: center; gap: 7px; }
+.b-mark {
+    width: 26px; height: 26px;
+    background: linear-gradient(135deg, #7a1019, #5C0D13);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem; font-weight: 700; color: #F0E295;
+}
+.b-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 600; color: #2A1008;
+}
+.banner-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: rgba(140, 90, 20, 0.4);
+    font-weight: 300;
+}
+
+/* ── Content ── */
+.content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 560px;
+    width: 100%;
+    padding-top: 3rem;
+}
+
+/* ── Avatar ── */
+.avatar-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.1s forwards;
+}
+
+.avatar {
+    width: 68px; height: 68px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7a1019, #5C0D13);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 700; color: #F0E295;
+    box-shadow: 0 8px 26px rgba(92, 13, 19, 0.2);
+    position: relative;
+}
+
+.avatar-role {
+    position: absolute;
+    bottom: -2px; right: -4px;
+    background: linear-gradient(135deg, #7a1019, #5C0D13);
+    border: 2px solid #FDFAF5;
+    border-radius: 50px;
+    padding: 2px 7px;
+    font-size: 8px;
+    font-family: 'DM Sans', sans-serif;
+    color: #F0E295;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* ── Heading ── */
+.welcome-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: rgba(140, 90, 20, 0.45);
+    font-weight: 300;
+    margin-bottom: 0.4rem;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.22s forwards;
+}
+
+.teacher-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+    font-weight: 700; color: #2A1008;
+    line-height: 1.15;
+    margin-bottom: 0.25rem;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.32s forwards;
+}
+
+.teacher-name em { font-style: italic; color: #C87820; }
+
+.teacher-email {
+    font-size: 0.78rem;
+    color: rgba(60, 30, 10, 0.38);
+    font-weight: 300;
+    margin-bottom: 1.6rem;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.4s forwards;
+}
+
+/* ── Stats ── */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    margin-bottom: 1.4rem;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.5s forwards;
+}
+
+.stat {
+    background: #fff;
+    border: 1px solid rgba(180, 100, 20, 0.11);
+    border-radius: 11px;
+    padding: 0.8rem 0.4rem 0.7rem;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 3px;
+}
+
+.stat-icon { font-size: 16px; margin-bottom: 1px; }
+
+.stat-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem; font-weight: 700;
+    color: #C87820; line-height: 1;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.stat-val.bump {
+    transform: scale(1.35);
+    color: #7a1019;
+}
+
+.pct { font-size: 0.9rem; }
+
+.stat-lbl {
+    font-size: 0.58rem;
+    color: rgba(60, 30, 10, 0.35);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* ── Action Cards ── */
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 1.4rem;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.62s forwards;
+}
+
+.action-card {
+    background: #fff;
+    border: 1px solid rgba(180, 100, 20, 0.12);
+    border-radius: 13px;
+    padding: 1rem;
+    text-align: left;
+    transition: box-shadow 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.action-card:hover {
+    box-shadow: 0 6px 20px rgba(92, 13, 19, 0.08);
+    transform: translateY(-2px);
+}
+
+.action-card.done {
+    border-color: rgba(92, 13, 19, 0.18);
+    background: linear-gradient(135deg, rgba(92,13,19,0.03), rgba(200,120,32,0.04));
+}
+
+.ac-check {
+    position: absolute;
+    top: 8px; right: 8px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7a1019, #5C0D13);
+    display: none;
+    align-items: center; justify-content: center;
+}
+.ac-check svg { width: 10px; height: 10px; }
+.done .ac-check { display: flex; }
+
+.ac-top {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.ac-icon {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    background: rgba(180, 100, 20, 0.07);
+    border: 1px solid rgba(180, 100, 20, 0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+}
+
+.ac-badge {
+    font-size: 0.62rem; font-weight: 500;
+    padding: 3px 8px; border-radius: 50px;
+    background: rgba(180, 100, 20, 0.08);
+    color: rgba(140, 80, 15, 0.6);
+    letter-spacing: 0.04em;
+}
+.ac-badge.live   { background: rgba(92,13,19,0.08);   color: rgba(92,13,19,0.6); }
+.ac-badge.manage { background: rgba(30,80,140,0.07);  color: rgba(30,60,120,0.55); }
+.ac-badge.track  { background: rgba(20,120,60,0.07);  color: rgba(20,100,50,0.55); }
+
+.ac-title {
+    font-size: 0.8rem; font-weight: 500;
+    color: #2A1008; margin-bottom: 3px;
+}
+
+.ac-desc {
+    font-size: 0.68rem;
+    color: rgba(60, 30, 10, 0.38);
+    font-weight: 300; line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.ac-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 12px; border-radius: 50px; border: none;
+    font-size: 0.72rem; font-family: 'DM Sans', sans-serif;
+    font-weight: 400; cursor: pointer; transition: all 0.2s;
+}
+
+.ac-btn.primary {
+    background: linear-gradient(135deg, #7a1019, #5C0D13);
+    color: #F0E295;
+    box-shadow: 0 3px 10px rgba(92, 13, 19, 0.2);
+}
+.ac-btn.primary:hover { box-shadow: 0 5px 16px rgba(92,13,19,0.3); }
+
+.ac-btn.ghost {
+    background: rgba(92, 13, 19, 0.06);
+    color: rgba(92, 13, 19, 0.6);
+    border: 1px solid rgba(92, 13, 19, 0.12);
+}
+.ac-btn.ghost:hover { background: rgba(92,13,19,0.1); }
+
+/* ── Toast ── */
+.toast {
+    position: fixed;
+    bottom: 20px; left: 50%;
+    transform: translateX(-50%) translateY(60px);
+    background: #2A1008; color: #F0E295;
+    font-size: 0.78rem;
+    padding: 9px 20px; border-radius: 50px;
+    z-index: 999; opacity: 0;
+    transition: all 0.3s; pointer-events: none;
+    white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── Note ── */
+.note {
+    font-size: 0.67rem;
+    color: rgba(60, 30, 10, 0.18);
+    letter-spacing: 0.09em;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.78s forwards;
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+    .stats   { grid-template-columns: repeat(3, 1fr); }
+    .actions { grid-template-columns: 1fr; }
+    .banner-label { display: none; }
+    .content { padding-top: 3.5rem; }
+}
+
+@media (max-width: 360px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+}

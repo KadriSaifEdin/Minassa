@@ -1,0 +1,103 @@
+<!-- background rings -->
+<div class="bg-ring bg-ring-1"></div>
+<div class="bg-ring bg-ring-2"></div>
+<div class="bg-ring bg-ring-3"></div>
+
+<!-- caramel banner -->
+<div class="auth-banner">
+    <div class="banner-dots">
+        <div class="banner-dot"></div>
+        <div class="banner-dot"></div>
+        <div class="banner-dot"></div>
+    </div>
+    <span class="banner-label">MINASSA · PLATEFORME E-LEARNING</span>
+    <div class="banner-nav">
+        <a routerLink="/" class="banner-link">Accueil</a>
+        <a routerLink="/signup" class="banner-link active">Inscription</a>
+    </div>
+</div>
+
+<!-- page -->
+<div class="auth-page">
+
+    <!-- image panel -->
+    <div class="img-panel">
+        <img src="education.jpg" alt="E-learning Minassa" class="img-bg" />
+        <div class="img-overlay"></div>
+        <div class="img-brand">
+            <div class="img-logo">
+                <div class="img-logo-mark">M</div>
+                <span class="img-logo-text">Minassa</span>
+            </div>
+            <div class="img-bottom">
+                <p class="img-quote">"L'apprentissage est la seule chose que l'esprit ne peut jamais épuiser."</p>
+                <span class="img-author">— Leonardo da Vinci</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- form panel -->
+    <div class="form-panel">
+        <div class="form-inner">
+
+            <div class="form-page-label">Connexion</div>
+            <h1 class="form-title">Bon retour<br>parmi nous.</h1>
+            <p class="form-sub">Connectez-vous pour continuer votre parcours.</p>
+
+            <form class="auth-form" (ngSubmit)="onSignin()">
+
+                <div class="field">
+                    <label for="email">Adresse e-mail</label>
+                    <input id="email" type="email" placeholder="vous@exemple.com" autocomplete="email"
+                        [(ngModel)]="email" name="email" />
+                </div>
+
+                <div class="field">
+                    <label for="password">Mot de passe</label>
+                    <input id="password" type="password" placeholder="••••••••" autocomplete="current-password"
+                        [(ngModel)]="password" name="password" />
+                    <a href="#" class="forgot-link">Mot de passe oublié ?</a>
+                </div>
+
+                <!-- Error message -->
+                <div *ngIf="errorMsg" class="auth-error">{{ errorMsg }}</div>
+
+                <!-- Role selector -->
+                <div class="field" style="margin-bottom:1.2rem">
+                    <label style="display:block;font-size:0.74rem;color:rgba(60,30,10,0.55);margin-bottom:8px;font-weight:400">Je suis un(e)</label>
+                    <div style="display:flex;gap:1rem">
+                        <label style="display:flex;align-items:center;gap:6px;font-size:0.85rem;cursor:pointer">
+                            <input type="radio" name="role" value="student" [(ngModel)]="role" style="accent-color:#7a1019" /> Étudiant
+                        </label>
+                        <label style="display:flex;align-items:center;gap:6px;font-size:0.85rem;cursor:pointer">
+                            <input type="radio" name="role" value="teacher" [(ngModel)]="role" style="accent-color:#7a1019" /> Enseignant
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" [disabled]="loading">
+                    <span *ngIf="!loading">Se connecter
+                        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                            <path d="M2 6.5h9M6.5 2l4.5 4.5L6.5 11" stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <span *ngIf="loading">Connexion…</span>
+                </button>
+
+            </form>
+
+            <div class="divider-row">
+                <div class="div-line"></div>
+                <span class="div-text">ou</span>
+                <div class="div-line"></div>
+            </div>
+
+            <p class="switch-text">Pas encore de compte ? <a routerLink="/signup">S'inscrire</a></p>
+
+            <p class="back-link"><a routerLink="/">&#8592; Retour à l'accueil</a></p>
+
+        </div>
+    </div>
+
+</div>

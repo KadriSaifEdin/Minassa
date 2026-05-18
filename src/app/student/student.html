@@ -1,0 +1,135 @@
+<!-- background rings -->
+<div class="bg-ring bg-ring-1"></div>
+<div class="bg-ring bg-ring-2"></div>
+<div class="bg-ring bg-ring-3"></div>
+
+<!-- toast -->
+<div class="toast" [class.show]="toastVisible">{{ toastMsg }}</div>
+
+<!-- banner -->
+<div class="auth-banner">
+    <div class="banner-dots">
+        <div class="banner-dot"></div>
+        <div class="banner-dot"></div>
+        <div class="banner-dot"></div>
+    </div>
+    <div class="b-logo">
+        <div class="b-mark">M</div>
+        <span class="b-name">Minassa</span>
+    </div>
+    <span class="banner-label">PLATEFORME E-LEARNING</span>
+</div>
+
+<!-- content -->
+<div class="content">
+
+    <!-- avatar -->
+    <div class="avatar-wrap">
+        <div class="avatar">{{ student.initials }}</div>
+    </div>
+
+    <div class="welcome-label">BIENVENUE SUR MINASSA</div>
+    <h1 class="student-name">Bonjour, <em>{{ student.name.split(' ')[0] }}</em> 👋</h1>
+    <p class="student-email">{{ student.email }}</p>
+
+    <!-- stats -->
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-icon">📚</div>
+            <div class="stat-val" [class.bump]="bumping['courses']">{{ stats.courses }}</div>
+            <div class="stat-lbl">Cours inscrits</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">📡</div>
+            <div class="stat-val" [class.bump]="bumping['live']">{{ stats.live }}</div>
+            <div class="stat-lbl">Lives rejoints</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">🎬</div>
+            <div class="stat-val" [class.bump]="bumping['videos']">{{ stats.videos }}</div>
+            <div class="stat-lbl">Vidéos vues</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">⏱️</div>
+            <div class="stat-val" [class.bump]="bumping['hours']">{{ stats.hours }}h</div>
+            <div class="stat-lbl">Heures apprises</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-val" [class.bump]="bumping['certs']">{{ stats.certs }}</div>
+            <div class="stat-lbl">Certificats</div>
+        </div>
+    </div>
+
+    <!-- action cards -->
+    <div class="actions">
+
+        <div class="action-card" [class.done]="done['course']">
+            <div class="ac-check">
+                <svg viewBox="0 0 10 10" fill="none">
+                    <path d="M2 5l2.5 2.5L8 2.5" stroke="#F0E295" stroke-width="1.4" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+            <div class="ac-top">
+                <div class="ac-icon">📚</div>
+                <span class="ac-badge">COURS</span>
+            </div>
+            <div class="ac-title">Rejoindre un cours</div>
+            <div class="ac-desc">Inscrivez-vous à votre premier cours et commencez à apprendre.</div>
+            <button class="ac-btn primary" (click)="joinCourse()">Rejoindre →</button>
+        </div>
+
+        <div class="action-card" [class.done]="done['live']">
+            <div class="ac-check">
+                <svg viewBox="0 0 10 10" fill="none">
+                    <path d="M2 5l2.5 2.5L8 2.5" stroke="#F0E295" stroke-width="1.4" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+            <div class="ac-top">
+                <div class="ac-icon">📡</div>
+                <span class="ac-badge live">EN DIRECT</span>
+            </div>
+            <div class="ac-title">Rejoindre un live</div>
+            <div class="ac-desc">Participez à une session live interactive avec votre enseignant.</div>
+            <button class="ac-btn primary" (click)="joinLive()">Rejoindre →</button>
+        </div>
+
+        <div class="action-card" [class.done]="done['video']">
+            <div class="ac-check">
+                <svg viewBox="0 0 10 10" fill="none">
+                    <path d="M2 5l2.5 2.5L8 2.5" stroke="#F0E295" stroke-width="1.4" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+            <div class="ac-top">
+                <div class="ac-icon">🎬</div>
+                <span class="ac-badge">VIDÉO</span>
+            </div>
+            <div class="ac-title">Regarder une vidéo</div>
+            <div class="ac-desc">Accédez aux cours enregistrés et regardez à votre rythme.</div>
+            <button class="ac-btn primary" (click)="watchVideo()">Regarder →</button>
+        </div>
+
+        <div class="action-card" [class.done]="done['cert']">
+            <div class="ac-check">
+                <svg viewBox="0 0 10 10" fill="none">
+                    <path d="M2 5l2.5 2.5L8 2.5" stroke="#F0E295" stroke-width="1.4" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+            <div class="ac-top">
+                <div class="ac-icon">🏆</div>
+                <span class="ac-badge">CERTIFICAT</span>
+            </div>
+            <div class="ac-title">Voir mes certificats</div>
+            <div class="ac-desc">Consultez vos certificats obtenus après chaque cours complété.</div>
+            <button class="ac-btn ghost" (click)="viewCerts()">Consulter →</button>
+        </div>
+
+    </div>
+
+    <p class="note">MINASSA · PLATEFORME E-LEARNING · TUNISIE</p>
+
+</div>
