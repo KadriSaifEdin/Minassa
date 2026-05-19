@@ -319,3 +319,402 @@
 @media (max-width: 360px) {
     .stats { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ── Logout Button ── */
+.btn-logout {
+  margin: 1.2rem auto 0;
+  display: block;
+  background: rgba(122, 16, 25, 0.05);
+  border: 1px solid rgba(122, 16, 25, 0.15);
+  color: #7a1019;
+  font-size: 0.75rem;
+  padding: 6px 16px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+  opacity: 0;
+  animation: fadeUp 0.5s ease 0.74s forwards;
+}
+.btn-logout:hover {
+  background: rgba(122, 16, 25, 0.1);
+  border-color: #7a1019;
+}
+
+/* ── Modal Layout ── */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(42, 16, 8, 0.35);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-card {
+  background: #FDFAF5;
+  border: 1px solid rgba(180, 100, 20, 0.18);
+  box-shadow: 0 10px 30px rgba(42, 16, 8, 0.15);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+  animation: scaleIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-align: left;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(180, 100, 20, 0.1);
+}
+
+.modal-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #2A1008;
+  margin: 0;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: rgba(42, 16, 8, 0.4);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: #7a1019;
+}
+
+.modal-body {
+  padding: 20px;
+  flex: 1;
+}
+
+.modal-body.scrollable {
+  overflow-y: auto;
+}
+
+.modal-subtitle {
+  font-size: 11px;
+  color: rgba(60, 30, 10, 0.45);
+  margin-top: 0;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+/* ── Profiles and Students List ── */
+.profiles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid rgba(180, 100, 20, 0.1);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.profile-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F0E295, #C87820);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.profile-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2A1008;
+}
+
+.profile-role-badge {
+  font-size: 7.5px;
+  font-weight: 600;
+  background: rgba(30, 80, 140, 0.08);
+  color: #1a3a7a;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.profile-role-badge.teacher {
+  background: rgba(122, 16, 25, 0.08);
+  color: #7a1019;
+}
+
+.profile-subject {
+  font-size: 10px;
+  color: rgba(60, 30, 10, 0.45);
+}
+
+.profile-level-desc {
+  font-size: 9.5px;
+  color: #C87820;
+}
+
+/* ── Engagement MCQ Item ── */
+.mcq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mcq-item {
+  background: #fff;
+  border: 1px solid rgba(180, 100, 20, 0.1);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.mcq-question {
+  font-size: 11.5px;
+  color: #2A1008;
+  margin: 0;
+}
+
+/* ── Certifications Creator items ── */
+.cert-item-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid rgba(180, 100, 20, 0.1);
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 8px;
+}
+
+.cert-item-icon {
+  font-size: 18px;
+}
+
+.cert-item-details {
+  flex: 1;
+}
+
+.cert-item-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #2A1008;
+}
+
+.cert-item-meta {
+  font-size: 9.5px;
+  color: rgba(60, 30, 10, 0.45);
+}
+
+/* ── Direct Chat Modal & Bubbles ── */
+.chat-modal {
+  max-height: 90vh;
+}
+
+.chat-body {
+  overflow-y: auto;
+  max-height: 50vh;
+  background: #FAF6EE;
+  border-radius: 12px;
+  margin: 10px;
+  padding: 12px;
+  border: 1px solid rgba(180, 100, 20, 0.08);
+}
+
+.direct-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.direct-message {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.direct-message.me {
+  justify-content: flex-end;
+}
+
+.dm-bubble {
+  max-width: 75%;
+  background: #fff;
+  border: 1px solid rgba(180, 100, 20, 0.12);
+  padding: 8px 12px;
+  border-radius: 14px 14px 14px 2px;
+  box-shadow: 0 2px 6px rgba(42, 16, 8, 0.02);
+}
+
+.direct-message.me .dm-bubble {
+  background: linear-gradient(135deg, #7a1019, #5C0D13);
+  color: #fff;
+  border: none;
+  border-radius: 14px 14px 2px 14px;
+}
+
+.dm-author {
+  font-size: 8.5px;
+  font-weight: 600;
+  color: #C87820;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.direct-message.me .dm-author {
+  color: #F0E295;
+}
+
+.dm-text {
+  font-size: 11.5px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.dm-time {
+  font-size: 8px;
+  color: rgba(60, 30, 10, 0.4);
+  display: block;
+  text-align: right;
+  margin-top: 4px;
+}
+
+.direct-message.me .dm-time {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.direct-message-empty {
+  font-size: 11px;
+  color: rgba(60, 30, 10, 0.45);
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.chat-footer-input {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(180, 100, 20, 0.1);
+  background: #fff;
+  border-radius: 0 0 20px 20px;
+}
+
+.chat-footer-input input {
+  flex: 1;
+  padding: 8px 14px;
+  border-radius: 50px;
+  border: 1px solid rgba(180, 100, 20, 0.13);
+  background: #FDFAF5;
+  font-size: 12px;
+  outline: none;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.chat-footer-input input:focus {
+  border-color: rgba(122, 16, 25, 0.35);
+}
+
+/* ── Keyframe Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ── Level Progress Bar ── */
+.level-progress-wrap {
+  background: #fff;
+  border: 1px solid rgba(180, 100, 20, 0.13);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+  animation: scaleIn 0.4s ease forwards;
+}
+
+.lvl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #7a1019, #5c0d13);
+  color: #F0E295;
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.lvl-icon {
+  font-size: 13px;
+}
+
+.lvl-name {
+  letter-spacing: 0.03em;
+}
+
+.lvl-xp {
+  opacity: 0.9;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 1px 6px;
+  border-radius: 10px;
+  margin-left: 4px;
+}
+
+.lvl-progress-bar-container {
+  height: 8px;
+  background: rgba(180, 100, 20, 0.07);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.lvl-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #C87820, #7a1019);
+  border-radius: 10px;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lvl-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #6b7280;
+}

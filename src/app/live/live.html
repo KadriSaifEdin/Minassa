@@ -6,6 +6,11 @@
 <!-- toast -->
 <div class="toast" [class.show]="toastVisible">{{ toastMsg }}</div>
 
+<!-- back to dashboard button -->
+<a class="btn-back-top" [routerLink]="role === 'teacher' ? '/teacher' : '/student'">
+  ← Retour au tableau de bord
+</a>
+
 <!-- banner -->
 <div class="auth-banner">
   <div class="banner-dots">
@@ -17,15 +22,14 @@
     <div class="b-mark">M</div>
     <span class="b-name">Minassa</span>
   </div>
-  <span class="banner-label">SESSION LIVE</span>
+  <span class="banner-label">SESSION LIVE · {{ role === 'teacher' ? 'ENSEIGNANT' : 'ÉTUDIANT' }}</span>
 </div>
 
 <!-- page -->
 <div class="live-page">
 
-  <!-- ── PRE-LIVE STATE ── -->
-  <div class="pre-live" *ngIf="!isLive">
-
+  <!-- ── 1. PRE-LIVE STATE (TEACHER) ── -->
+  <div class="pre-live" *ngIf="!isLive && !isEnded && role === 'teacher'">
     <div class="pre-icon">📡</div>
     <div class="welcome-label">ESPACE ENSEIGNANT</div>
     <h1 class="pre-title">Démarrer une<br><em>session live</em></h1>
@@ -93,12 +97,47 @@
     <p class="pre-note">
       En cliquant, vous autorisez l'accès à votre caméra et microphone.
     </p>
-
   </div>
 
-  <!-- ── LIVE STATE ── -->
-  <div class="live-room" *ngIf="isLive">
 
+  <!-- ── 2. AVAILABLE LIVES STATE (STUDENT) ── -->
+  <div class="available-lives-container" *ngIf="!isLive && !isEnded && role === 'student'">
+    <div class="student-live-header">
+      <div class="welcome-label">SESSIONS EN DIRECT</div>
+      <h1 class="pre-title">Rejoindre un <em>cours live</em></h1>
+      <p class="pre-sub">
+        Sélectionnez une session disponible ci-dessous pour rejoindre le cours en direct.
+      </p>
+    </div>
+
+    <!-- No active lives -->
+    <div class="no-lives-card" *ngIf="availableLives.length === 0">
+      <div class="no-lives-icon">📡</div>
+      <p class="no-lives-text">Aucun live actif pour l'instant.</p>
+    </div>
+
+    <!-- Active lives grid -->
+    <div class="lives-grid" *ngIf="availableLives.length > 0">
+      <div class="live-card" *ngFor="let live of availableLives">
+        <div class="live-card-icon">📡</div>
+        <div class="live-card-details">
+          <div class="live-card-title-wrap">
+            <span class="live-card-title">{{ live.title }}</span>
+            <span class="live-card-badge">● LIVE</span>
+          </div>
+          <span class="live-card-teacher">par {{ live.teacher }}</span>
+          <span class="live-card-viewers">👁 {{ live.viewers }} spectateurs</span>
+        </div>
+        <button class="live-card-btn" (click)="joinLive(live)">
+          Rejoindre →
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── 3. LIVE ROOM (TEACHER OR STUDENT) ── -->
+  <div class="live-room" *ngIf="isLive">
     <!-- live header -->
     <div class="live-header">
       <div class="live-status-badge">
@@ -109,99 +148,204 @@
         <div class="live-session-title">{{ sessionTitle || 'Session live' }}</div>
         <div class="live-session-subject">{{ sessionSubject }}</div>
       </div>
-      <div class="live-timer">{{ formatTime(elapsed) }}</div>
+      <div class="live-timer" *ngIf="role === 'teacher'">{{ formatTime(elapsed) }}</div>
+      <div class="live-timer" *ngIf="role === 'student'">● Rejoint</div>
     </div>
 
-    <!-- main video -->
-    <div class="live-video-wrap">
-      <video #liveVideo class="live-video" autoplay muted playsinline></video>
+    <!-- Main Live Workspace (Video & Chat Grid) -->
+    <div class="live-workspace">
+      <!-- Video stream panel -->
+      <div class="video-panel">
+        <div class="live-video-wrap">
+          <div class="streams-container" [class.split-layout]="acceptedStudent">
+            <!-- Teacher Stream -->
+            <div class="video-container teacher-feed">
+              <video #liveVideo class="live-video" autoplay muted playsinline></video>
+              <div class="stream-label">Professeur Mohamed Salah</div>
+            </div>
+            
+            <!-- Student Stream -->
+            <div class="video-container student-feed" *ngIf="acceptedStudent">
+              <video #studentVideo class="live-video" autoplay muted playsinline></video>
+              <div class="stream-label">Étudiant : {{ acceptedStudent.name }} (En direct)</div>
+              
+              <!-- Disconnect button for teacher -->
+              <button class="disconnect-stream-btn" *ngIf="role === 'teacher'" (click)="disconnectStudent()" title="Déconnecter l'étudiant">
+                Couper 🔌
+              </button>
+            </div>
+          </div>
 
-      <!-- overlay controls -->
-      <div class="video-overlay" [class.hidden]="controlsHidden" (mousemove)="showControls()">
+          <!-- overlay controls -->
+          <div class="video-overlay" [class.hidden]="controlsHidden" (mousemove)="showControls()">
+            <div class="viewers-badge">
+              <span class="viewers-dot"></span>
+              {{ viewerCount }} spectateur{{ viewerCount > 1 ? 's' : '' }}
+            </div>
 
-        <!-- viewers badge -->
-        <div class="viewers-badge">
-          <span class="viewers-dot"></span>
-          {{ viewerCount }} spectateur{{ viewerCount > 1 ? 's' : '' }}
+            <!-- camera/mic control badges -->
+            <div class="cam-mic-indicator" *ngIf="camOn">
+              📷 Caméra & Micro actifs
+            </div>
+
+            <div class="live-controls">
+              <!-- raise hand button for student -->
+              <button class="ctrl-btn raise-hand" *ngIf="role === 'student' && !acceptedStudent" 
+                      [class.active]="myHandRaised" 
+                      (click)="myHandRaised ? cancelRaiseHand() : raiseHand()" 
+                      [title]="myHandRaised ? 'Annuler la demande' : 'Demander la parole (Lever la main)'">
+                <span>✋</span>
+                <span class="ctrl-text" style="font-size: 11px; margin-left: 4px;">{{ myHandRaised ? 'Main levée' : 'Lever main' }}</span>
+              </button>
+
+              <button class="ctrl-btn raise-hand talking" *ngIf="role === 'student' && acceptedStudent"
+                      (click)="cancelRaiseHand()" 
+                      title="Quitter le direct">
+                <span>🎙️</span>
+                <span class="ctrl-text" style="font-size: 11px; margin-left: 4px;">Quitter Direct</span>
+              </button>
+
+              <button class="ctrl-btn" [class.active]="micOn" (click)="toggleMic()" [title]="micOn ? 'Couper le micro' : 'Activer le micro'">
+                <span>{{ micOn ? '🎤' : '🔇' }}</span>
+              </button>
+
+              <button class="ctrl-btn" [class.active]="camOn" (click)="toggleCam()" [title]="camOn ? 'Éteindre caméra' : 'Allumer caméra'">
+                <span>{{ camOn ? '📹' : '📷' }}</span>
+              </button>
+
+              <!-- record screen button for student -->
+              <button class="ctrl-btn" *ngIf="role === 'student'"
+                      [class.active]="isRecording" 
+                      (click)="isRecording ? stopRecording() : startRecording()" 
+                      [title]="isRecording ? 'Arrêter l\'enregistrement' : 'Enregistrer l\'écran (Record)'">
+                <span>{{ isRecording ? '🔴' : '📹' }}</span>
+              </button>
+
+              <button class="ctrl-btn" (click)="toggleFullscreen()" title="Plein écran">
+                <span>⛶</span>
+              </button>
+
+              <!-- end live (teacher) or leave live (student) -->
+              <button class="ctrl-btn end-live" (click)="endLive()" *ngIf="role === 'teacher'">
+                <span>■</span> Terminer
+              </button>
+              <button class="ctrl-btn leave-live" (click)="leaveLive()" *ngIf="role === 'student'">
+                <span>🚪</span> Quitter
+              </button>
+            </div>
+          </div>
         </div>
 
-        <!-- bottom controls -->
-        <div class="live-controls">
+        <!-- Demandes de parole (Teacher only) -->
+        <div class="raised-hands-drawer" *ngIf="role === 'teacher' && raisedHands.length > 0">
+          <div class="drawer-title">✋ Demandes de parole ({{ raisedHands.length }})</div>
+          <div class="drawer-list">
+            <div class="drawer-item" *ngFor="let s of raisedHands">
+              <span class="student-name">{{ s.name }}</span>
+              <div class="drawer-actions">
+                <button class="drawer-btn accept" (click)="acceptStudent(s)">Accepter 🎙️</button>
+                <button class="drawer-btn decline" (click)="declineStudent(s)">Décliner ❌</button>
+              </div>
+            </div>
+          </div>
+        </div>
 
-          <button class="ctrl-btn" [class.active]="micOn" (click)="toggleMic()" [title]="micOn ? 'Couper le micro' : 'Activer le micro'">
-            <span>{{ micOn ? '🎤' : '🔇' }}</span>
-          </button>
+        <!-- live stats bar -->
+        <div class="live-stats-bar">
+          <div class="live-stat">
+            <span class="ls-icon">👥</span>
+            <span class="ls-val">{{ viewerCount }}</span>
+            <span class="ls-lbl">Spectateurs</span>
+          </div>
+          <div class="live-stat-div"></div>
+          <div class="live-stat" *ngIf="role === 'teacher'">
+            <span class="ls-icon">⏱</span>
+            <span class="ls-val">{{ formatTime(elapsed) }}</span>
+            <span class="ls-lbl">Durée</span>
+          </div>
+          <div class="live-stat" *ngIf="role === 'student'">
+            <span class="ls-icon">🎓</span>
+            <span class="ls-val">Live</span>
+            <span class="ls-lbl">Statut</span>
+          </div>
+          <div class="live-stat-div"></div>
+          <div class="live-stat">
+            <span class="ls-icon">🎤</span>
+            <span class="ls-val">{{ micOn ? 'ON' : 'OFF' }}</span>
+            <span class="ls-lbl">Micro</span>
+          </div>
+          <div class="live-stat-div"></div>
+          <div class="live-stat">
+            <span class="ls-icon">📹</span>
+            <span class="ls-val">{{ camOn ? 'ON' : 'OFF' }}</span>
+            <span class="ls-lbl">Caméra</span>
+          </div>
+        </div>
+      </div>
 
-          <button class="ctrl-btn" [class.active]="camOn" (click)="toggleCam()" [title]="camOn ? 'Éteindre caméra' : 'Allumer caméra'">
-            <span>{{ camOn ? '📹' : '📷' }}</span>
-          </button>
-
-          <button class="ctrl-btn" (click)="toggleFullscreen()" title="Plein écran">
-            <span>⛶</span>
-          </button>
-
-          <!-- end live -->
-          <button class="ctrl-btn end-live" (click)="endLive()">
-            <span>■</span> Terminer
-          </button>
-
+      <!-- Chat panel -->
+      <div class="chat-panel">
+        <div class="chat-header">
+          💬 Chat en direct
+        </div>
+        <div class="chat-messages" #chatContainer>
+          <div class="chat-message" *ngFor="let m of liveChat">
+            <span class="chat-author" [ngClass]="m.role">
+              {{ m.from }}:&nbsp;
+            </span>
+            <span class="chat-text">{{ m.text }}</span>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <input
+            class="chat-input"
+            type="text"
+            placeholder="Écrire un message..."
+            [(ngModel)]="chatMsgInput"
+            (keydown.enter)="sendMsg()"
+          />
+          <button class="chat-send-btn" (click)="sendMsg()">→</button>
         </div>
       </div>
     </div>
-
-    <!-- live stats bar -->
-    <div class="live-stats-bar">
-      <div class="live-stat">
-        <span class="ls-icon">👥</span>
-        <span class="ls-val">{{ viewerCount }}</span>
-        <span class="ls-lbl">Spectateurs</span>
-      </div>
-      <div class="live-stat-div"></div>
-      <div class="live-stat">
-        <span class="ls-icon">⏱</span>
-        <span class="ls-val">{{ formatTime(elapsed) }}</span>
-        <span class="ls-lbl">Durée</span>
-      </div>
-      <div class="live-stat-div"></div>
-      <div class="live-stat">
-        <span class="ls-icon">🎤</span>
-        <span class="ls-val">{{ micOn ? 'ON' : 'OFF' }}</span>
-        <span class="ls-lbl">Micro</span>
-      </div>
-      <div class="live-stat-div"></div>
-      <div class="live-stat">
-        <span class="ls-icon">📹</span>
-        <span class="ls-val">{{ camOn ? 'ON' : 'OFF' }}</span>
-        <span class="ls-lbl">Caméra</span>
-      </div>
-    </div>
-
   </div>
 
-  <!-- ── END STATE ── -->
+
+  <!-- ── 4. END STATE (TEACHER OR STUDENT) ── -->
   <div class="end-screen" *ngIf="isEnded">
     <div class="end-icon">🎉</div>
-    <h2 class="end-title">Session terminée !</h2>
-    <p class="end-sub">Votre live a duré <strong>{{ formatTime(elapsed) }}</strong>.</p>
-    <div class="end-recap">
-      <div class="end-stat">
-        <div class="end-stat-val">{{ peakViewers }}</div>
-        <div class="end-stat-lbl">Spectateurs max</div>
+    
+    <ng-container *ngIf="role === 'teacher'">
+      <h2 class="end-title">Session terminée !</h2>
+      <p class="end-sub">Votre live a duré <strong>{{ formatTime(elapsed) }}</strong>.</p>
+      <div class="end-recap">
+        <div class="end-stat">
+          <div class="end-stat-val">{{ peakViewers }}</div>
+          <div class="end-stat-lbl">Spectateurs max</div>
+        </div>
+        <div class="end-stat">
+          <div class="end-stat-val">{{ formatTime(elapsed) }}</div>
+          <div class="end-stat-lbl">Durée totale</div>
+        </div>
       </div>
-      <div class="end-stat">
-        <div class="end-stat-val">{{ formatTime(elapsed) }}</div>
-        <div class="end-stat-lbl">Durée totale</div>
-      </div>
-    </div>
-    <button class="btn-start-live" style="margin-top:1.5rem" (click)="resetLive()">
-      <span class="btn-live-inner">
-        <span class="live-icon">+</span>
-        Nouveau live
-      </span>
-    </button>
-    <button class="btn-back-dash" routerLink="/teacher" style="margin-top:0.75rem">
-      &#8592; Retour au tableau de bord
-    </button>
+      <button class="btn-start-live" style="margin-top:1.5rem" (click)="resetLive()">
+        <span class="btn-live-inner">
+          <span class="live-icon">+</span>
+          Nouveau live
+        </span>
+      </button>
+      <button class="btn-back-dash" routerLink="/teacher" style="margin-top:0.75rem">
+        &#8592; Retour au tableau de bord
+      </button>
+    </ng-container>
+
+    <ng-container *ngIf="role === 'student'">
+      <h2 class="end-title">Cours terminé !</h2>
+      <p class="end-sub">Le direct s'est arrêté. Merci d'avoir suivi ce cours.</p>
+      <button class="btn-back-dash" routerLink="/student" style="margin-top:1.5rem">
+        &#8592; Retour au tableau de bord
+      </button>
+    </ng-container>
   </div>
 
 </div>

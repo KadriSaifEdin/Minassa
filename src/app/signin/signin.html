@@ -56,7 +56,7 @@
                     <label for="password">Mot de passe</label>
                     <input id="password" type="password" placeholder="••••••••" autocomplete="current-password"
                         [(ngModel)]="password" name="password" />
-                    <a href="#" class="forgot-link">Mot de passe oublié ?</a>
+                    <a href="#" class="forgot-link" (click)="openForgotPassword($event)">Mot de passe oublié ?</a>
                 </div>
 
                 <!-- Error message -->
@@ -100,4 +100,33 @@
         </div>
     </div>
 
+</div>
+
+<!-- Forgot Password Modal overlay -->
+<div class="modal-overlay" *ngIf="showForgotModal" style="position: fixed; inset: 0; background: rgba(42, 16, 8, 0.45); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 1000;">
+  <div class="modal-card" style="background: #FDFAF5; border: 1.5px solid var(--border); padding: 25px; border-radius: 16px; box-shadow: 0 16px 40px rgba(42, 10, 8, 0.16); max-width: 400px; width: 90%; font-family: 'DM Sans', sans-serif;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
+      <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight:700; color: #2A1008; margin: 0;">🔑 Récupérer le mot de passe</h2>
+      <button (click)="closeForgotModal()" style="background:none; border:none; font-size: 24px; cursor:pointer; color: rgba(42,16,8,0.5); font-weight:300;">&times;</button>
+    </div>
+    <div>
+      <p style="font-size: 12.5px; line-height:1.5; color: rgba(42,16,8,0.7); margin-bottom: 15px;">Saisissez votre e-mail pour retrouver votre mot de passe Minassa enregistré.</p>
+      
+      <div style="display:flex; flex-direction:column; gap:6px; margin-bottom: 15px;">
+        <label style="font-size: 11px; font-weight:600; color: #2A1008;">Adresse e-mail</label>
+        <input type="email" [(ngModel)]="forgotEmail" placeholder="vous@exemple.com" style="padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--border); font-size: 13px; outline:none; background: #fff;" (keydown.enter)="submitForgotPassword()" />
+      </div>
+
+      <div *ngIf="forgotSuccessMsg" style="background: rgba(26,122,58,0.08); border: 1px solid #1a7a3a; color: #1a7a3a; font-size: 12px; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-weight:500;">
+        {{ forgotSuccessMsg }}
+      </div>
+      <div *ngIf="forgotErrorMsg" style="background: rgba(122,16,25,0.08); border: 1px solid #7a1019; color: #7a1019; font-size: 12px; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-weight:500;">
+        {{ forgotErrorMsg }}
+      </div>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap: 10px; border-top: 1px solid var(--border); padding-top: 15px;">
+      <button class="ac-btn ghost" (click)="closeForgotModal()" style="padding: 8px 16px; font-size: 12px; border-radius: 8px; cursor:pointer;">Annuler</button>
+      <button class="ac-btn primary" (click)="submitForgotPassword()" style="padding: 8px 16px; font-size: 12px; border-radius: 8px; cursor:pointer;">Rechercher</button>
+    </div>
+  </div>
 </div>

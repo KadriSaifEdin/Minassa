@@ -35,6 +35,23 @@
     <h1 class="teacher-name">Bonjour Teacher <em>{{ teacher.name.split(' ')[0] }}</em> 👋</h1>
     <p class="teacher-email">{{ teacher.email }}</p>
 
+    <!-- Level progress badge -->
+    <div class="level-progress-wrap" *ngIf="getLevel() as lvl" style="max-width: 600px; margin-left: auto; margin-right: auto; margin-bottom: 2rem;">
+        <div class="lvl-badge">
+            <span class="lvl-icon">{{ lvl.icon }}</span>
+            <span class="lvl-name">{{ lvl.name }}</span>
+            <span class="lvl-xp">{{ xp }} XP</span>
+        </div>
+        <div class="lvl-progress-bar-container">
+            <div class="lvl-progress-bar" [style.width.%]="lvl.pct"></div>
+        </div>
+        <div class="lvl-progress-labels">
+            <span>Progression Enseignant</span>
+            <span *ngIf="lvl.next">Niveau suivant : {{ lvl.next }} ({{ lvl.pct }}%)</span>
+            <span *ngIf="!lvl.next">Niveau Max atteint 🎉</span>
+        </div>
+    </div>
+
     <!-- stats -->
     <div class="stats">
         <div class="stat">
@@ -67,72 +84,399 @@
     <!-- action cards -->
     <div class="actions">
 
-        <div class="action-card" [class.done]="done['upload']">
-            <div class="ac-check">
-                <svg viewBox="0 0 10 10" fill="none">
-                    <path d="M2 5l2.5 2.5L8 2.5" stroke="#F0E295" stroke-width="1.4" stroke-linecap="round"
-                        stroke-linejoin="round" />
-                </svg>
-            </div>
+        <!-- 1. UPLOAD -->
+        <div class="action-card">
             <div class="ac-top">
                 <div class="ac-icon">📤</div>
                 <span class="ac-badge">UPLOAD</span>
             </div>
-            <div class="ac-title">Publier un cours & vidéo</div>
-            <div class="ac-desc">Uploadez vos cours et vidéos pédagogiques pour vos étudiants.</div>
+            <div class="ac-title">Publier un cours</div>
+            <div class="ac-desc">Publiez une vidéo ou un document de cours pour vos étudiants.</div>
             <button class="ac-btn primary" (click)="uploadCourse()">Publier →</button>
         </div>
 
-        <div class="action-card" [class.done]="done['live']">
-            <div class="ac-check">
-                <svg viewBox="0 0 10 10" fill="none">
-                    <path d="M2 5l2.5 2.5L8 2.5" stroke="#F0E295" stroke-width="1.4" stroke-linecap="round"
-                        stroke-linejoin="round" />
-                </svg>
-            </div>
+        <!-- 2. LIVE (Démarrer live) -->
+        <div class="action-card">
             <div class="ac-top">
                 <div class="ac-icon">📡</div>
                 <span class="ac-badge live">EN DIRECT</span>
             </div>
             <div class="ac-title">Démarrer un live</div>
-            <div class="ac-desc">Lancez une session live interactive avec vos étudiants en temps réel.</div>
+            <div class="ac-desc">Lancez une session live interactive avec caméra.</div>
             <button class="ac-btn primary" (click)="startLive()">Démarrer →</button>
         </div>
 
-        <div class="action-card" [class.done]="done['students']">
-            <div class="ac-check">
-                <svg viewBox="0 0 10 10" fill="none">
-                    <path d="M2 5l2.5 2.5L8 2.5" stroke="#F0E295" stroke-width="1.4" stroke-linecap="round"
-                        stroke-linejoin="round" />
-                </svg>
-            </div>
+        <!-- 3. GESTION & PROFILS -->
+        <div class="action-card">
             <div class="ac-top">
                 <div class="ac-icon">👥</div>
-                <span class="ac-badge manage">GESTION</span>
+                <span class="ac-badge manage">GESTION & PROFILS</span>
             </div>
-            <div class="ac-title">Gérer mes étudiants</div>
-            <div class="ac-desc">Consultez et gérez la liste de vos étudiants inscrits.</div>
-            <button class="ac-btn ghost" (click)="manageStudents()">Gérer →</button>
+            <div class="ac-title">Étudiants & Profils</div>
+            <div class="ac-desc">Gérez vos étudiants et consultez tous les profils.</div>
+            <div style="display: flex; gap: 8px; margin-top: auto;">
+                <button class="ac-btn ghost" style="flex: 1;" (click)="manageStudents()">👥 Gérer</button>
+                <button class="ac-btn ghost" style="flex: 1;" (click)="exploreProfiles()">👤 Profils</button>
+            </div>
         </div>
 
-        <div class="action-card" [class.done]="done['engage']">
-            <div class="ac-check">
-                <svg viewBox="0 0 10 10" fill="none">
-                    <path d="M2 5l2.5 2.5L8 2.5" stroke="#F0E295" stroke-width="1.4" stroke-linecap="round"
-                        stroke-linejoin="round" />
-                </svg>
-            </div>
+        <!-- 4. STATS (Engagement) -->
+        <div class="action-card">
             <div class="ac-top">
                 <div class="ac-icon">📊</div>
                 <span class="ac-badge track">STATS</span>
             </div>
             <div class="ac-title">Suivre l'engagement</div>
-            <div class="ac-desc">Analysez l'engagement et la progression de vos étudiants.</div>
-            <button class="ac-btn ghost" (click)="trackEngage()">Analyser →</button>
+            <div class="ac-desc">Analysez l'engagement, commentaires et XP de vos étudiants.</div>
+            <button class="ac-btn primary" (click)="trackEngage()">Analyser →</button>
+        </div>
+
+        <!-- 5. MESSAGES -->
+        <div class="action-card">
+            <div class="ac-top">
+                <div class="ac-icon">💬</div>
+                <span class="ac-badge select">MESSAGES</span>
+            </div>
+            <div class="ac-title">Messagerie privée</div>
+            <div class="ac-desc">Communiquez en privé avec vos étudiants.</div>
+            <button class="ac-btn primary" (click)="openMessages()">Ouvrir →</button>
+        </div>
+
+        <!-- 6. CERTIFS -->
+        <div class="action-card">
+            <div class="ac-top">
+                <div class="ac-icon">🏆</div>
+                <span class="ac-badge">CERTIFS</span>
+            </div>
+            <div class="ac-title">Créer des certifications</div>
+            <div class="ac-desc">Ajoutez un test à un cours pour délivrer un certificat automatique.</div>
+            <button class="ac-btn ghost" (click)="manageCertifications()">Gérer →</button>
         </div>
 
     </div>
 
+    <!-- Log out button -->
+    <button class="btn-logout" (click)="logout()">🚪 Déconnexion</button>
+
     <p class="note">MINASSA · PLATEFORME E-LEARNING · TUNISIE</p>
 
+</div>
+
+<!-- ── TEACHER MODALS ── -->
+
+<!-- 1. Manage Students (XP Awarding) -->
+<div class="modal-overlay" *ngIf="showManageStudentsModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>👥 Gestion des Étudiants</h2>
+      <button class="modal-close" (click)="closeModal()">×</button>
+    </div>
+    <div class="modal-body scrollable">
+      <p class="modal-subtitle">Attribuez manuellement des XP à vos étudiants pour les motiver ou récompenser leur participation.</p>
+      <div class="profiles-list">
+        <div class="profile-card" *ngFor="let s of studentsList">
+          <div class="profile-avatar" style="background: linear-gradient(135deg, var(--gold), var(--crimson));">
+            YA
+          </div>
+          <div class="profile-details">
+            <div class="profile-name-row">
+              <span class="profile-name">{{ s.name }}</span>
+            </div>
+            <span class="profile-subject">{{ s.email }}</span>
+            <span class="profile-level-desc" style="color: var(--crimson-deep); font-weight: 600;">
+              Niveau: {{ s.level }} ({{ s.xp }} XP)
+            </span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <input type="number" [(ngModel)]="customXpAmounts[s.email]" placeholder="Montant XP" style="width: 75px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); font-size: 11px; outline: none; background: #fff;" min="1" />
+            <button class="ac-btn primary" style="padding: 6px 10px; font-size: 10px; border-radius: 6px;" (click)="awardCustomXp(s)">+ Attribuer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Profiles Modal -->
+<div class="modal-overlay" *ngIf="showProfilesModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>👤 Profils Minassa</h2>
+      <button class="modal-close" (click)="closeModal()">×</button>
+    </div>
+    <div class="modal-body scrollable">
+      <p class="modal-subtitle">Consultez et discutez avec tous les enseignants et étudiants de la plateforme.</p>
+      <div class="profiles-list">
+        <div class="profile-card" *ngFor="let p of profiles">
+          <div class="profile-avatar">
+            {{ p.name.split(' ')[0][0] }}{{ p.name.split(' ')[1] ? p.name.split(' ')[1][0] : '' }}
+          </div>
+          <div class="profile-details" style="flex: 1;">
+            <div class="profile-name-row">
+              <span class="profile-name">{{ p.name }}</span>
+              <span class="profile-role-badge" [class.teacher]="p.role === 'teacher'">
+                {{ p.role === 'teacher' ? 'ENSEIGNANT' : 'ÉTUDIANT' }}
+              </span>
+            </div>
+            <span class="profile-subject">{{ p.subject }}</span>
+            <span class="profile-level-desc">Niveau: {{ p.icon }} {{ p.level }}</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <button class="ac-btn primary" style="padding: 6px 12px; font-size: 10px; border-radius: 6px; text-align: center; justify-content: center;" (click)="viewProfile(p)">Voir le profil</button>
+            <button class="ac-btn ghost" style="padding: 6px 12px; font-size: 10px; border-radius: 6px; text-align: center; justify-content: center;" (click)="openChat(p)">Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Profiles Detail Modal -->
+<div class="modal-overlay" *ngIf="showProfileDetailModal" style="z-index: 1060;">
+  <div class="modal-card" style="max-width: 440px;">
+    <div class="modal-header">
+      <h2>👤 Détails du Profil</h2>
+      <button class="modal-close" (click)="closeModal()">×</button>
+    </div>
+    <div class="modal-body scrollable" style="display:flex; flex-direction:column; align-items:center; text-align:center;">
+      <div class="profile-avatar" style="width: 80px; height: 80px; font-size: 2.2rem; margin-bottom: 12px; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, var(--crimson), var(--crimson-deep)); border-radius:50%; color:var(--gold-light);">
+        {{ selectedProfileDetail?.name.split(' ')[0][0] }}{{ selectedProfileDetail?.name.split(' ')[1] ? selectedProfileDetail?.name.split(' ')[1][0] : '' }}
+      </div>
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size: 1.6rem; font-weight:700; margin: 0; color:#2A1008;">
+        {{ selectedProfileDetail?.name }}
+      </h3>
+      <span class="profile-role-badge" [class.teacher]="selectedProfileDetail?.role === 'teacher'" style="margin-top: 6px; margin-bottom: 12px;">
+        {{ selectedProfileDetail?.role === 'teacher' ? 'ENSEIGNANT' : 'ÉTUDIANT' }}
+      </span>
+      
+      <div style="width: 100%; border-top: 1px solid var(--border); padding-top: 15px; text-align: left; font-size: 12px; display:flex; flex-direction:column; gap:8px;">
+        <div>📧 <strong>Email:</strong> {{ selectedProfileDetail?.email || 'non disponible' }}</div>
+        <div>📈 <strong>Niveau:</strong> {{ selectedProfileDetail?.icon }} {{ selectedProfileDetail?.level || '1' }}</div>
+        <div *ngIf="selectedProfileDetail?.subject">📚 <strong>Matière / Spécialité:</strong> {{ selectedProfileDetail?.subject }}</div>
+        <div *ngIf="selectedProfileDetail?.role === 'student'">🏆 <strong>XP accumulés:</strong> {{ selectedProfileDetail?.xp }} XP</div>
+      </div>
+
+      <!-- Courses created by teacher -->
+      <div *ngIf="selectedProfileDetail?.role === 'teacher'" style="width: 100%; margin-top: 20px; text-align:left;">
+        <h4 style="font-family:'Cormorant Garamond',serif; font-size: 1.2rem; font-weight:600; color:#2A1008; border-bottom:1px solid var(--border); padding-bottom:6px; margin-bottom:10px;">
+          📚 Cours créés par cet enseignant
+        </h4>
+        <div *ngIf="profileDetailCourses.length === 0" style="font-size:11px; color:var(--muted); font-style:italic;">
+          Aucun cours publié pour le moment.
+        </div>
+        <div class="profile-detail-courses-list" style="display:flex; flex-direction:column; gap:6px;">
+          <div *ngFor="let c of profileDetailCourses" style="background:#FDFAF5; border:1px solid var(--border); padding:8px 12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:12px; font-weight:600; color:#2A1008;">{{ c.title }}</div>
+              <div style="font-size:10px; color:var(--muted);">Matière: {{ c.subject }} · {{ c.hours }}h</div>
+            </div>
+            <span style="font-size:10px; padding: 2px 6px; border-radius:4px; background: rgba(200,120,32,0.1); color: var(--crimson-deep); font-weight:600;">
+              {{ c.fileUrl?.endsWith('.mp4') ? 'VIDÉO' : 'PDF' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer" style="display:flex; gap:8px;">
+      <button class="ac-btn ghost" style="flex:1; justify-content:center;" (click)="closeModal()">Fermer</button>
+      <button class="ac-btn primary" style="flex:1; justify-content:center;" (click)="openChat(selectedProfileDetail)">Message</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Track Engagement Stats -->
+<div class="modal-overlay" *ngIf="showEngagementModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>📊 Suivre l'Engagement</h2>
+      <button class="modal-close" (click)="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-subtitle">Indicateurs clés d'engagement général sur vos cours et live streams.</p>
+      <div class="mcq-list">
+        <div class="mcq-item">
+          <div class="mcq-question">📈 Taux de complétion des vidéos : <strong>78%</strong></div>
+        </div>
+        <div class="mcq-item">
+          <div class="mcq-question">💬 Taux d'interaction du Live chat : <strong>92%</strong></div>
+        </div>
+        <div class="mcq-item">
+          <div class="mcq-question">🎓 Certificats de réussite délivrés : <strong>43 étudiants</strong></div>
+        </div>
+        <div class="mcq-item">
+          <div class="mcq-question">✨ XP moyen par étudiant : <strong>185 XP</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="ac-btn ghost" (click)="closeModal()">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Messages (Inbox list of students) -->
+<div class="modal-overlay" *ngIf="showMessagesModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>💬 Messagerie Minassa</h2>
+      <button class="modal-close" (click)="closeModal()">×</button>
+    </div>
+    <div class="modal-body scrollable">
+      <p class="modal-subtitle">Sélectionnez un étudiant pour lui envoyer des encouragements ou des remarques.</p>
+      <div class="profiles-list">
+        <div class="profile-card" *ngFor="let s of studentsList">
+          <div class="profile-avatar" style="background: linear-gradient(135deg, var(--gold), var(--crimson));">
+            YA
+          </div>
+          <div class="profile-details">
+            <span class="profile-name">{{ s.name }}</span>
+            <span class="profile-subject">{{ s.email }}</span>
+          </div>
+          <button class="ac-btn ghost" (click)="openChat(s)">Contacter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. Certifications Manager & Creator -->
+<div class="modal-overlay" *ngIf="showCertifsModal">
+  <div class="modal-card" style="max-width: 600px;">
+    <div class="modal-header">
+      <h2>🏆 Créer des Certifications</h2>
+      <button class="modal-close" (click)="closeModal()">×</button>
+    </div>
+    <div class="modal-body scrollable">
+      <p class="modal-subtitle">Ajoutez un questionnaire de certification pour vos étudiants avec des questions et options personnalisables.</p>
+      
+      <!-- Certification Form -->
+      <div class="mcq-list" style="margin-bottom: 20px; border-bottom: 2px dashed var(--border); padding-bottom: 20px;">
+        <div style="display:flex; flex-direction:column; gap: 8px; margin-bottom: 15px;">
+          <label style="font-size:11px; font-weight:600; color:var(--ink);">Titre de la Certification</label>
+          <input type="text" [(ngModel)]="newCertTitle" placeholder="Ex: Certification en Développement Web Fondations" style="padding: 8px 12px; border-radius: 8px; border:1px solid var(--border); font-size:12px;" />
+        </div>
+
+        <h4 style="font-size:12px; font-weight:600; color:var(--crimson-deep); margin-bottom: 10px;">Questions & Options :</h4>
+
+        <!-- Questions loop -->
+        <div *ngFor="let q of newCertQuestions; let i = index" style="background: rgba(200,120,32,0.04); border: 1px solid var(--border); padding: 12px; border-radius: 8px; margin-bottom: 15px; display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:12px; color:var(--ink);">Question #{{ i + 1 }}</strong>
+            <button class="ac-btn ghost" style="padding: 2px 6px; font-size: 9px; border-color: var(--crimson); color: var(--crimson);" (click)="removeQuestionFromCert(i)" *ngIf="newCertQuestions.length > 1">Supprimer</button>
+          </div>
+
+          <input type="text" [(ngModel)]="q.q" placeholder="Entrez la question..." style="padding: 6px 10px; border-radius: 6px; border:1px solid var(--border); font-size:11px;" />
+
+          <div style="display:flex; flex-direction:column; gap: 6px; margin-top: 5px;">
+            <label style="font-size:10px; font-weight:600; color:var(--muted);">Options :</label>
+            <div *ngFor="let opt of q.options; let optIdx = index; trackBy: trackByFn" style="display:flex; gap: 6px; align-items:center;">
+              <input type="text" [(ngModel)]="q.options[optIdx]" placeholder="Option {{ optIdx + 1 }}" style="flex:1; padding: 6px 10px; border-radius: 6px; border:1px solid var(--border); font-size:11px;" />
+              <button class="ac-btn ghost" style="padding: 2px 6px; font-size: 9px;" (click)="removeOptionFromQuestion(i, optIdx)" *ngIf="q.options.length > 2">×</button>
+            </div>
+            <button class="ac-btn ghost" style="padding: 4px; font-size: 10px; border-style:dashed; margin-top: 4px;" (click)="addOptionToQuestion(i)">+ Ajouter une option</button>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap: 4px; margin-top: 5px;">
+            <label style="font-size:10px; font-weight:600; color:var(--muted);">Sélectionnez l'option correcte :</label>
+            <select [(ngModel)]="q.answer" style="padding: 6px 10px; border-radius: 6px; border:1px solid var(--border); font-size:11px;">
+              <option *ngFor="let o of q.options; let oIdx = index" [value]="oIdx">Option {{ oIdx + 1 }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex; gap: 8px; margin-top: 15px;">
+          <button class="ac-btn ghost" style="flex:1; justify-content:center;" (click)="addQuestionToCert()">+ Ajouter une Question</button>
+          <button class="ac-btn primary" style="flex:1; justify-content:center;" (click)="createCertification()">Créer la Certification 🚀</button>
+        </div>
+      </div>
+
+      <!-- Created certifications list -->
+      <div>
+        <h4 style="font-size:13px; font-weight:600; color:var(--ink); margin-bottom: 8px;">Vos Certifications Actives :</h4>
+        <div class="certs-list" *ngIf="createdCertifications.length === 0">
+          <p style="font-size:11px; color:var(--muted); font-style:italic;">Aucune certification créée pour le moment.</p>
+        </div>
+        <div class="certs-list" *ngIf="createdCertifications.length > 0">
+          <div class="cert-item-card" *ngFor="let c of createdCertifications" style="display:flex; justify-content:space-between; align-items:center; padding: 10px; background:#fff; border:1px solid var(--border); border-radius:8px; margin-bottom:8px;">
+            <div style="display:flex; align-items:center; gap: 8px;">
+              <div class="cert-item-icon">📜</div>
+              <div class="cert-item-details">
+                <div class="cert-item-title" style="font-weight:600; color:#2A1008; font-size:12px;">{{ c.title }}</div>
+                <div class="cert-item-meta" style="font-size:10px; color:var(--muted);">{{ c.questions?.length || 1 }} question(s) · ID: {{ c.id }}</div>
+              </div>
+            </div>
+            <span style="font-size:10px; font-weight:600; color:var(--crimson-deep);">ACTIVE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6. Direct Chat Modal -->
+<div class="modal-overlay" *ngIf="showChatModal">
+  <div class="modal-card chat-modal">
+    <div class="modal-header">
+      <h2>💬 Message à {{ activeChatUser?.name }}</h2>
+      <button class="modal-close" (click)="closeModal()">×</button>
+    </div>
+    <div class="modal-body chat-body">
+      <div class="direct-messages">
+        <div class="direct-message" *ngFor="let m of directMessages" [class.me]="m.from === 'Vous'">
+          <div class="dm-bubble">
+            <span class="dm-author">{{ m.from }}</span>
+            <p class="dm-text">{{ m.text }}</p>
+            <span class="dm-time">{{ m.time }}</span>
+          </div>
+        </div>
+        <div class="direct-message-empty" *ngIf="directMessages.length === 0">
+          Démarrez la conversation en envoyant des remarques de cours.
+        </div>
+      </div>
+    </div>
+    <div class="chat-footer-input">
+      <input type="text" placeholder="Votre message..." [(ngModel)]="directMsgInput" (keydown.enter)="sendDirectMsg()" />
+      <button class="ac-btn primary" (click)="sendDirectMsg()">Envoyer</button>
+    </div>
+  </div>
+</div>
+
+<!-- 7. Upload Modal -->
+<div class="modal-overlay" *ngIf="showUploadModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>📤 Publier un cours</h2>
+      <button class="modal-close" (click)="closeModal()">×</button>
+    </div>
+    <div class="modal-body scrollable">
+      <p class="modal-subtitle">Publiez un document PDF ou une vidéo MP4 avec un mot de passe d'accès optionnel.</p>
+      
+      <div class="mcq-list">
+        <div style="display:flex; flex-direction:column; gap: 6px;">
+          <label style="font-size:11px; font-weight:600; color:var(--ink);">Titre du cours</label>
+          <input type="text" [(ngModel)]="newCourseTitle" placeholder="Ex: Algèbre Linéaire - Cours 2" style="padding: 8px 12px; border-radius: 8px; border:1px solid var(--border); font-size:12px;" />
+        </div>
+        <div style="display:flex; flex-direction:column; gap: 6px; margin-top: 10px;">
+          <label style="font-size:11px; font-weight:600; color:var(--ink);">Matière / Catégorie</label>
+          <input type="text" [(ngModel)]="newCourseSubject" placeholder="Ex: Mathématiques" style="padding: 8px 12px; border-radius: 8px; border:1px solid var(--border); font-size:12px;" />
+        </div>
+        <div style="display:flex; flex-direction:column; gap: 6px; margin-top: 10px;">
+          <label style="font-size:11px; font-weight:600; color:var(--ink);">Durée estimée (Heures)</label>
+          <input type="number" [(ngModel)]="newCourseHours" style="padding: 8px 12px; border-radius: 8px; border:1px solid var(--border); font-size:12px;" min="1" max="20" />
+        </div>
+        <div style="display:flex; flex-direction:column; gap: 6px; margin-top: 10px;">
+          <label style="font-size:11px; font-weight:600; color:var(--ink);">Mot de passe d'accès (Optionnel)</label>
+          <input type="password" [(ngModel)]="newCoursePassword" placeholder="Laissez vide pour un accès libre" style="padding: 8px 12px; border-radius: 8px; border:1px solid var(--border); font-size:12px;" />
+        </div>
+        <div style="display:flex; flex-direction:column; gap: 6px; margin-top: 10px;">
+          <label style="font-size:11px; font-weight:600; color:var(--ink);">Fichier du Cours (Document/Vidéo)</label>
+          <input type="file" (change)="onFileSelected($event)" style="display:none;" #fileInput />
+          <div (click)="fileInput.click()" style="display:flex; align-items:center; justify-content:center; gap:8px; border:1.5px dashed var(--border); padding:12px; border-radius:8px; cursor:pointer; font-size:12px; background:#fff; color:var(--ink);">
+            <span>📁 {{ selectedFileName || 'Choisir un fichier depuis votre appareil...' }}</span>
+          </div>
+        </div>
+        <button class="ac-btn primary" style="margin-top:14px; width:100%;" (click)="submitCourseUpload()">Publier le Cours</button>
+      </div>
+    </div>
+  </div>
 </div>
